@@ -43,6 +43,7 @@ The repo deliberately separates three layers so that links stay stable over time
 - **[`docs/stakeholders.md`](docs/stakeholders.md)** — industry and consumer positions.
 - **[`docs/provisions/`](docs/provisions/)** — one file per tracked provision.
 - **[`docs/instruments/`](docs/instruments/)** — what changes per amended instrument, and what remains without FiDA.
+- **Dutch memo** (private; needs access) — [Memo FiDA: stand van zaken 31 december 2026](https://claude.ai/artifact/RzU1R5gw4heiPxFqaQjfot).
 - **[`sources/README.md`](sources/README.md)** — the document register.
 - **[`extracts/commission/`](extracts/commission/)** — base-text extracts of the Commission proposal (the diff baseline).
 - **[`extracts/council/`](extracts/council/)** — operative-text extracts of the Council mandate (ST 16312/24).

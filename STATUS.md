@@ -59,8 +59,8 @@ The last trilogue was on 17 June 2025. FiDA creates no obligations today. Histor
 
 ## Next milestones to watch
 
-- [ ] **Formal withdrawal by the Commission**, with a notice in the Official Journal — by about 4 May 2027 (own count: six months after
-  the announcement).
+- [ ] **End of the six months for the formal withdrawal**, with a notice in the Official Journal — 4 May 2027 (own count: six months
+  after the announcement).
 - [ ] **Reaction of Parliament and Council** to the announced withdrawal — no date set.
 - [ ] **Letter of the Dutch minister of Finance** on the talks in the E6 group, promised on 1 July 2026 — no date set; not found yet.
 - [ ] **A new initiative on access to financial data** — none announced.

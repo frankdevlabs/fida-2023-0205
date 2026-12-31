@@ -42,8 +42,8 @@ The work programme does not announce a replacement. The Commission can withdraw 
 | IV | 9–11 | Data sharing schemes | [schemes](provisions/sharing-schemes.md) · [compensation](provisions/compensation.md) · [Commission act](provisions/commission-fallback-act.md) |
 | V | 12–16 | Financial information service providers | [licence](provisions/fisp-authorisation.md) |
 | VI | 17–27 | Supervision and penalties | [supervision](provisions/supervision-fines.md) |
-| VII | 28 | Cross-border access | [supervision](provisions/supervision-fines.md) |
-| VIII | 29–36 | Final provisions | [DORA](provisions/dora-esa-amendments.md) · [dates](provisions/application-dates.md) |
+| VII | 28–29 | Cross-border access | [supervision](provisions/supervision-fines.md) |
+| VIII | 30–36 | Final provisions | [DORA](provisions/dora-esa-amendments.md) · [dates](provisions/application-dates.md) |
 
 The act has no annexes.
 
