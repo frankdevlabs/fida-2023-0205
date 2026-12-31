@@ -1,0 +1,286 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+
+documents:
+  - id: COM-2023-360
+    title: "Proposal for a Regulation on a framework for Financial Data Access (FiDA)"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0360
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0360
+    register: "ST 11220/23"
+    local: sources/commission/COM-2023-360_proposal_2023-06-28.pdf
+    notes: >-
+      The proposal this repo tracks. 36 articles in eight titles, 54 recitals; legal basis Art 114
+      TFEU. Sent to the Council as ST 11220/23.
+  - id: SWD-2023-224
+    title: "Staff working document — impact assessment"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0224
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0224
+    register: "ST 11220/23 ADD 1"
+    local: sources/commission/SWD-2023-224_impact-assessment_2023-06-28.pdf
+    notes: >-
+      Also covers costs and benefits: EUR 2.2 to 2.4 billion one-off and EUR 147 to 465 million a
+      year, as quoted in the Dutch BNC-fiche.
+  - id: SWD-2023-230
+    title: "Staff working document — executive summary of the impact assessment"
+    body: Commission
+    date: 2023-06-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0230
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023SC0230
+    register: "ST 11220/23 ADD 2"
+    local: sources/commission/SWD-2023-230_impact-assessment-summary_2023-06-28.pdf
+  - id: COM-2026-710
+    title: "Commission work programme 2027 — annexes"
+    body: Commission
+    date: 2026-11-04
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15343-2026-ADD-1/en/pdf
+    register: "ST 15343/26 ADD 1"
+    local: sources/commission/COM-2026-710_cwp-2027-annexes_2026-11-04.pdf
+    notes: >-
+      Annex III, item 5: the Commission intends to withdraw FiDA within six months. The hosted copy
+      is ST 15343/26 ADD 1.
+  - id: COM-2026-710-MAIN
+    title: "Commission work programme 2027 — communication"
+    body: Commission
+    date: 2026-11-04
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-15343-2026-INIT/en/pdf
+    register: "ST 15343/26"
+    local: sources/commission/COM-2026-710_cwp-2027_2026-11-04.pdf
+  - id: ST-8561-2024
+    title: "Information note — working papers on the file, July to December 2023"
+    body: Council
+    date: 2024-04-19
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-8561-2024-INIT/en/pdf
+    local: sources/council/ST-8561-2024_list-of-working-papers_2024-04-19.pdf
+    notes: >-
+      List of WK numbers only.
+  - id: ST-16312-2024
+    title: "Mandate for negotiations with the European Parliament"
+    body: Council
+    date: 2024-12-02
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/ST-16312-2024-INIT/en/pdf
+    local: sources/council/ST-16312-2024_council-mandate_2024-12-02.pdf
+    access: "public-via-register"
+    notes: >-
+      The Council position. Permanent representatives agreed on it on 4 December 2024. Marked
+      LIMITE, with a PUBLIC stamp; available on the Council server. Transcribed in full. The PDF
+      shows footnote numbers but no footnote texts.
+  - id: PCY-DK-2025-07-08
+    title: "Danish Presidency note for the working party of 16 July 2025"
+    body: Council
+    date: 2025-07-08
+    limite: true
+    url: https://pensionseurope.eu/wp-content/uploads/FiDA-DK-Presidency-note-for-1607-CWP-meeting.pdf
+    mirror: https://pensionseurope.eu/wp-content/uploads/FiDA-DK-Presidency-note-for-1607-CWP-meeting.pdf
+    local: sources/council/PCY-DK-2025_working-party-note_2025-07-08.pdf
+    access: "public-via-journalist"
+    notes: >-
+      Published by PensionsEurope. The WK number is not on the document.
+  - id: WK-10694-2025
+    title: "Danish Presidency note for the working party of 4 September 2025"
+    body: Council
+    date: 2025-08-28
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-10694-2025-INIT/en/pdf
+    local: sources/council/WK-10694-2025_presidency-note_2025-08-28.pdf
+    access: "public-via-register"
+    notes: >-
+      Drafting proposals on scope, historical data and standards.
+  - id: WK-4626-2026
+    title: "Cypriot Presidency questionnaire to Member States"
+    body: Council
+    date: 2026-03-25
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-4626-2026-INIT/en/pdf
+    local: sources/council/WK-4626-2026_questionnaire-member-states_2026-03-25.pdf
+    access: "public-via-register"
+    notes: >-
+      Deadline 10 April 2026. The answers are not on file.
+  - id: WK-5041-2026
+    title: "Commission non-paper on options for finalising trilogue negotiations"
+    body: Council
+    date: 2026-04-06
+    limite: true
+    url: https://data.consilium.europa.eu/doc/document/WK-5041-2026-INIT/en/pdf
+    local: sources/council/WK-5041-2026_commission-non-paper-trilogue-options_2026-04-06.pdf
+    access: "public-via-register"
+    notes: >-
+      Discussion paper of the Commission services, distributed by the Council. Not an official
+      position of the Commission.
+  - id: ST-16311-2026
+    title: "Presidency note to the Ecofin Council: current financial services legislative proposals"
+    body: Council
+    date: 2026-12-10
+    limite: false
+    url: https://data.consilium.europa.eu/doc/document/ST-16311-2026-INIT/en/pdf
+    local: sources/council/ST-16311-2026_ecofin-state-of-play_2026-12-10.pdf
+    notes: >-
+      For the Ecofin Council of 11 December 2026. Lists FiDA among the proposals to be withdrawn.
+  - id: OEIL-2023-0205
+    title: "Procedure file 2023/0205(COD)"
+    body: Parliament
+    date: 2023-06-28
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0205(COD)
+    notes: >-
+      Web page.
+  - id: ECON-PR-757355
+    title: "Draft report, rapporteur Michiel Hoogeveen"
+    body: Parliament
+    date: 2023-12-13
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ECON-PR-757355_EN.html
+    local: sources/parliament/ECON-PR-757355_draft-report_2023-12-13.pdf
+    notes: >-
+      PE757.355v01-00. Amendments 1 to 155. Not transcribed: superseded by the report.
+  - id: ECON-AM-758857
+    title: "Amendments 156–364 in ECON"
+    body: Parliament
+    date: 2024-02-02
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ECON-AM-758857_EN.html
+    local: sources/parliament/ECON-AM-758857_amendments_2024-02-02.pdf
+    notes: >-
+      PE758.857v01-00.
+  - id: ECON-AM-758858
+    title: "Amendments 365–588 in ECON"
+    body: Parliament
+    date: 2024-02-02
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/ECON-AM-758858_EN.html
+    local: sources/parliament/ECON-AM-758858_amendments_2024-02-02.pdf
+    notes: >-
+      PE758.858v01-00.
+  - id: A9-0183-2024
+    title: "ECON report, the mandate of Parliament"
+    body: Parliament
+    date: 2024-04-30
+    limite: false
+    url: https://www.europarl.europa.eu/doceo/document/A-9-2024-0183_EN.html
+    local: sources/parliament/A9-0183-2024_econ-report_2024-04-30.pdf
+    notes: >-
+      Adopted in committee on 18 April 2024, tabled on 30 April 2024. One consolidated amendment.
+      Transcribed in full.
+  - id: EDPS-OP-38-2023
+    title: "EDPS Opinion 38/2023"
+    body: EDPS
+    date: 2023-08-22
+    limite: false
+    url: https://www.edps.europa.eu/system/files/2023-08/2023-0730_d2425_opinion_en.pdf
+    local: sources/advisory/EDPS-OP-38-2023_fida_2023-08-22.pdf
+  - id: EESC-2023-03611
+    title: "EESC opinion on FiDA, PSD3 and the payment services regulation"
+    body: EESC
+    date: 2023-12-14
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023AE3611
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023AE3611
+    local: sources/advisory/EESC-2023-03611_fida-psd3-psr_2023-12-14.pdf
+    notes: >-
+      OJ C, C/2024/1594, 5 March 2024. Rapporteur João Nabais; 197 votes for, 7 against, 13
+      abstentions. One opinion on three proposals.
+  - id: EDPB-ST-2-2024
+    title: "EDPB Statement 2/2024 on the financial data access and payments package"
+    body: EDPB
+    date: 2024-05-23
+    limite: false
+    url: https://www.edpb.europa.eu/our-work-tools/our-documents/statements/statement-22024-financial-data-access-and-payments-package_en
+    local: sources/advisory/EDPB-ST-2-2024_fida-payments_2024-05-23.pdf
+  - id: ECB-CON-2024-29
+    title: "ECB opinion CON/2024/29"
+    body: ECB
+    date: 2024-08-30
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AB0029
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AB0029
+    local: sources/advisory/ECB-CON-2024-29_fida_2024-08-30.pdf
+    notes: >-
+      Own-initiative opinion. OJ C, C/2024/5923, 2 October 2024.
+  - id: NL-KST-22112-3764
+    title: "First assessment of the cabinet (BNC-fiche), 22 112 no. 3764"
+    body: Netherlands
+    date: 2023-09-01
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-22112-3764.html
+    local: sources/member-states/NL-KST-22112-3764_bnc-fiche-fida_2023-09-01.pdf
+  - id: NL-KST-21501-07-2126
+    title: "Written consultation before the Ecofin Council, 21 501-07 no. 2126"
+    body: Netherlands
+    date: 2025-07-07
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-07-2126.html
+    local: sources/member-states/NL-KST-21501-07-2126_written-consultation-ecofin_2025-07-07.pdf
+    notes: >-
+      Confirms the start of the trilogue on 1 April 2025.
+  - id: NL-KST-21501-07-2131
+    title: "Report of the Ecofin Council, 21 501-07 no. 2131"
+    body: Netherlands
+    date: 2025-09-01
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-07-2131.html
+    local: sources/member-states/NL-KST-21501-07-2131_report-ecofin_2025-09-01.pdf
+  - id: NL-KST-32013-314
+    title: "Letter on the savings market, 32 013 no. 314"
+    body: Netherlands
+    date: 2025-12-19
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-32013-314.html
+    local: sources/member-states/NL-KST-32013-314_letter-savings-market_2025-12-19.pdf
+    notes: >-
+      Links FiDA to data portability for savings accounts.
+  - id: NL-KST-21501-07-2205
+    title: "Report of the Ecofin Council of July 2026, 21 501-07 no. 2205"
+    body: Netherlands
+    date: 2026-08-21
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-21501-07-2205.html
+    local: sources/member-states/NL-KST-21501-07-2205_report-ecofin_2026-08-21.pdf
+    notes: >-
+      The Commission regretted the lack of progress on FiDA.
+  - id: NL-KST-32545-232
+    title: "Report of the committee debate on financial markets of 1 July 2026, 32 545 no. 232"
+    body: Netherlands
+    date: 2026-09-17
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-32545-232.html
+    local: sources/member-states/NL-KST-32545-232_committee-debate_2026-09-17.pdf
+    notes: >-
+      The minister promised to raise FiDA in the E6 group. Adopted on 17 September 2026.
+  - id: NL-BLG-1275959
+    title: "Quarterly report on EU legislative proposals, third quarter of 2026"
+    body: Netherlands
+    date: 2026-10-27
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/blg-1275959.html
+    local: sources/member-states/NL-BLG-1275959_quarterly-report-q3_2026-10-27.pdf
+    notes: >-
+      Date of publication. Written before the withdrawal was announced.

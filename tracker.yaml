@@ -1,0 +1,214 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2023/0205 (COD) — Financial Data Access (FiDA).
+# The daily routine's prompt (~/law-tracker/prompt-fida.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2023/0205 (COD)"                # interinstitutional file number + procedure type
+short_name: "FiDA"
+strand: "access to customer data in finance — data holders and data users, permission dashboards, data sharing schemes, financial information service providers, supervision"
+
+proposal:
+  id: "COM(2023) 360"                     # Commission proposal id (without "final")
+  date: "2023-06-28"                      # ISO
+  swd: "SWD(2023) 224"                    # impact assessment; executive summary is SWD(2023) 230
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023PC0360"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0205(COD)"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2023/0209 (COD)"
+    note: "Third payment services directive (PSD3), COM(2023) 366 — published on the same day; tracked in its own sibling repo"
+  - file_id: "2023/0210 (COD)"
+    note: "Payment services regulation (PSR), COM(2023) 367 — covers payment accounts, which FiDA leaves out; tracked in its own sibling repo"
+  - file_id: "2022/2554"
+    note: "DORA — FiDA only adds the new providers to its scope (Article 35); tracked in its own sibling repo"
+  - file_id: "2023/2854"
+    note: "Data Act — general rules on access to data, mostly from connected products"
+  - file_id: "2025/0360 (COD)"
+    note: "Digital omnibus on data and cyber — amends the GDPR and the Data Act; tracked in its own sibling repo"
+
+legal_bases: ["Article 114 TFEU"]         # per the citations of COM(2023) 360
+
+# Existing law this file amends or builds on.
+instruments:
+  - { name: "EBA Regulation (amended, Art 32)", celex: "1093/2010" }
+  - { name: "EIOPA Regulation (amended, Art 33)", celex: "1094/2010" }
+  - { name: "ESMA Regulation (amended, Art 34)", celex: "1095/2010" }
+  - { name: "DORA (amended, Art 35)", celex: "2022/2554" }
+  - { name: "Second Payment Services Directive (payment accounts stay there)", celex: "2015/2366" }
+  - { name: "General Data Protection Regulation (applies in full)", celex: "2016/679" }
+  - { name: "Data Act (compensation model)", celex: "2023/2854" }
+  - { name: "Digital Markets Act (definition of gatekeeper)", celex: "2022/1925" }
+
+# The per-version operative-text file set under extracts/. EACH version gets one
+# file per slice, so `git diff` between versions lines up.
+# Follows COM(2023) 360's own titles (36 articles, eight titles, no annexes).
+extract_slices:
+  - title1-general                        # Arts 1–3 — subject matter, scope, definitions
+  - title2-data-access                    # Arts 4–6 — duties of data holders and data users
+  - title3-data-use-dashboards            # Arts 7–8 — data use perimeter, permission dashboards
+  - title4-schemes                        # Arts 9–11 — data sharing schemes, delegated act
+  - title5-authorisation                  # Arts 12–16 — financial information service providers
+  - title6-supervision                    # Arts 17–27 (and 18a, 18b) — authorities, penalties, gatekeepers
+  - title7-8-final                        # Arts 28–36 — cross-border access, amendments, application
+  - recitals                              # all recitals
+  - memorandum                            # explanatory memorandum (Commission only)
+
+# OLP actor skeleton for STATUS.md "Where each institution stands".
+co_legislators:
+  council:
+    config: "Economic and Financial Affairs (Ecofin); Working Party on Financial Services and the Banking Union"
+  parliament:
+    committees_responsible: ["ECON"]
+    committees_opinion: []
+
+# Advisory bodies that must be / have been consulted (drives the STATUS advisory table).
+advisory_bodies: ["EDPS", "EESC", "EDPB", "ECB"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: 'OJ C series — notices "Withdrawal of Commission proposals" (Cellar SPARQL)'
+      url: "https://publications.europa.eu/webapi/rdf/sparql"
+      affects: [README.md, STATUS.md, TIMELINE.md, docs/summary.md, docs/institutional-positions.md]
+      notes: >-
+        HIGHEST PRIORITY. The withdrawal takes effect with a notice in the Official Journal. The query is in the routine prompt; it lists every notice with this title since 2026-10-01. Compare the work URIs with seen_refs, open every new notice and look for 2023/0205 or COM(2023)360. Notice C/2026/5770 of 29 October 2026 does not contain this file.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "OEIL — Parliament procedure file 2023/0205(COD) (HTML)"
+      url: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0205(COD)"
+      document_id: OEIL-2023-0205
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        A withdrawal shows here as a status change and a key event. Entries under "Transparency" are meeting records written by members themselves.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex — FiDA procedure history (HIS page)"
+      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52023PC0360"
+      affects: [STATUS.md, TIMELINE.md]
+      notes: >-
+        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py. Shows "Ongoing" until the withdrawal is recorded.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "EUR-Lex Cellar — Commission proposal (CELEX 52023PC0360)"
+      url: "https://publications.europa.eu/resource/celex/52023PC0360"
+      document_id: COM-2023-360
+      affects: [extracts/commission/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Machine-readable notice. The base text rarely changes; a corrigendum or an end of validity would show here.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "EP ECON committee — latest documents on FiDA"
+      url: "https://www.europarl.europa.eu/committees/en/documents/latest-documents?committeeMnemoCode=ECON"
+      affects: [extracts/parliament/, docs/institutional-positions.md, STATUS.md, TIMELINE.md, data/positions.csv]
+      notes: >-
+        ECON leads; rapporteur Johan Van Overtveldt. Poll with ~/law-tracker/lib/ep_committee_docs.py ECON --match-title '(?i)financial data access|2023/0205'; compare each pe_ref with seen_refs.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "Commission — page on the framework for financial data access"
+      url: "https://finance.ec.europa.eu/digital-finance/framework-financial-data-access_en"
+      affects: [STATUS.md, TIMELINE.md, docs/commission-proposal.md]
+      notes: >-
+        The page does not mention the withdrawal yet. Only a change in substance counts.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "Commission — finance news (listing)"
+      url: "https://finance.ec.europa.eu/finance-news_en"
+      affects: [STATUS.md, TIMELINE.md, docs/instruments/related-instruments.md]
+      notes: >-
+        Listing page: only a title that names FiDA, financial data access or open finance is a hit. A successor initiative would show here.
+    T1-08:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — all publications with 'FIDA'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22FIDA%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text query, newest first. Many hits mention FiDA only in passing; municipal notices are noise. Overlaps T1-09 and T1-10: one issue per document.
+    T1-09:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 21501-07 (Raad voor Economische en Financiële Zaken)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2221501-07%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Annotated agendas and reports of the Ecofin Council.
+    T1-10:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — dossier 32545 (Wet- en regelgeving financiële markten)"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(w.dossiernummer==%2232545%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/member-state-positions.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        The minister promised on 1 July 2026 to raise FiDA in the E6 group and to inform the House.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "GDV (German insurers) — press releases"
+      url: "https://www.gdv.de/gdv/medien/medieninformationen"
+      affects: [docs/stakeholders.md]
+      notes: >-
+        German-language. Welcomes the withdrawal.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "Verbond van Verzekeraars — news"
+      url: "https://www.verzekeraars.nl/publicaties/actueel"
+      affects: [docs/stakeholders.md]
+      notes: >-
+        Dutch insurers.
+    T2-03:
+      tier: T2
+      kind: stakeholder
+      label: "Nederlandse Vereniging van Banken — news"
+      url: "https://www.nvb.nl/nieuws-en-verhalen/"
+      affects: [docs/stakeholders.md]
+      notes: >-
+        Dutch banks. No statement on the withdrawal on file.
+    T2-04:
+      tier: T2
+      kind: stakeholder
+      label: "BEUC — press releases"
+      url: "https://www.beuc.eu/press-releases"
+      affects: [docs/stakeholders.md, docs/fault-lines.md]
+      notes: >-
+        European consumer organisation. No statement on the withdrawal on file.
+    T2-05:
+      tier: T2
+      kind: stakeholder
+      label: "Finextra — headlines RSS"
+      url: "https://www.finextra.com/rss/headlines.aspx"
+      affects: [STATUS.md, TIMELINE.md, docs/stakeholders.md]
+      notes: >-
+        Trade press on payments and open finance. Secondary source only: use it to spot a step, confirm on Tier 1.
+    T2-06:
+      tier: T2
+      kind: stakeholder
+      label: "Eunews (IT) — EU institutional news RSS"
+      url: "https://www.eunews.it/feed/"
+      affects: [STATUS.md, TIMELINE.md, docs/institutional-positions.md]
+      notes: >-
+        Italian-language. Secondary source only: use it to spot a step, confirm on Tier 1.
