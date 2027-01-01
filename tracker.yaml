@@ -101,11 +101,11 @@ watchlist:
     T1-03:
       tier: T1
       kind: institutional
-      label: "EUR-Lex — FiDA procedure history (HIS page)"
-      url: "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52023PC0360"
+      label: "EUR-Lex — FiDA procedure history (procedure page)"
+      url: "https://eur-lex.europa.eu/procedure/EN/2023_205"
       affects: [STATUS.md, TIMELINE.md]
       notes: >-
-        EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py. Shows "Ongoing" until the withdrawal is recorded.
+        Procedure 2023/0205(COD), COM(2023) 360. Relocated 2027-01-01: the old legal-content/EN/HIS/?uri=CELEX:52023PC0360 view now returns EUR-Lex "Page Not Found"; poll this procedure page instead. EUR-Lex bot-blocks (202/WAF); fetch with ~/law-tracker/lib/fetch_blocked_doc.py. Shows "Ongoing" (first reading) until the withdrawal is recorded.
     T1-04:
       tier: T1
       kind: institutional
