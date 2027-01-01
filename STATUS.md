@@ -7,7 +7,7 @@
 | **Legal basis** | Article 114 TFEU |
 | **OLP stage** | **First reading, talks stopped.** The Commission intends to withdraw the proposal; the formal decision has not been published. |
 | **Latest text** | No agreed text. The last positions are the Council mandate **ST 16312/24** (4 December 2024) and the report of Parliament **A9-0183/2024** (30 April 2024) — [Council](extracts/council/) · [Parliament](extracts/parliament/) |
-| **As of** | **31 December 2026** (= `data/tracker-state.yaml` `last_run`) |
+| **As of** | **1 January 2027** (= `data/tracker-state.yaml` `last_run`) |
 
 > Living snapshot — **not legal advice** ([`DISCLAIMER.md`](DISCLAIMER.md)). Procedure is sourced from [`sources/`](sources/) + [`TIMELINE.md`](TIMELINE.md); content from [`extracts/`](extracts/). Extracts are working transcriptions — verify before relying on them.
 
