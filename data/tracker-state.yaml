@@ -5,12 +5,12 @@
 # same T1-*/T2-*/T3-* codes. STATUS.md's "As of" date = this file's `last_run`.
 #
 # Ships EMPTY — the first tracker run populates it. Nothing to seed by hand.
-last_run: 2026-12-31T16:54:23Z
+last_run: 2027-01-01T10:38:59Z
 sources:
   T1-01:
     seen_refs:
       - "http://publications.europa.eu/resource/cellar/bfe63ece-d339-11f1-9458-01aa75ed71a1"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-02:
     seen_refs:
       - "STATUS: Awaiting Parliament's position in 1st reading"
@@ -42,19 +42,19 @@ sources:
       - "30/04/2024 Summary"
       - "30/04/2025 Finance Watch"
       - "31/10/2025 Assuralia, beroepsvereniging van verzekeringsondernemingen"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-03:
     last_seen_hash: "sha256:a3988b3086142c4e795d283a572df53e42f1563039e5f64d72c98941f4e5506e"
     last_seen_at: 2026-12-31T16:54:23Z
   T1-04:
-    last_seen_hash: "sha256:1f8f18d04d11403173f540f00acdb49d4ac3ce95c3c9f77a1f8ec7a73ead0340"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_hash: "sha256:826a1b768918b1f587320fa6dd828038062379d919a958879be5bdf31b1b7a7d"
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-05:
     seen_refs: []
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-06:
-    last_seen_hash: "sha256:f8b20c7e03ed10588f19bcd42eb9454baff1679f24b3e6aa797f7e794d55999c"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_hash: "sha256:ed7d398e695eab399f60b102fb3e5b56fd10c167d517df9aed81d43062fd9019"
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-07:
     seen_refs:
       - "Regulatory process in financial services"
@@ -127,7 +127,7 @@ sources:
       - "Own your future, invest in you!"
       - "Report an IT vulnerability"
       - "Languages on our websites"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-08:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/blg-1286464.html"
@@ -208,7 +208,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/stb-1982-133.html"
       - "https://zoek.officielebekendmakingen.nl/stb-1978-568.html"
       - "https://zoek.officielebekendmakingen.nl/stb-1976-533.html"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-09:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1287511.html"
@@ -361,7 +361,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/blg-1247762.html"
       - "https://zoek.officielebekendmakingen.nl/kst-21501-07-2185.html"
       - "https://zoek.officielebekendmakingen.nl/blg-1247763.html"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T1-10:
     seen_refs:
       - "https://zoek.officielebekendmakingen.nl/kst-1287522.html"
@@ -514,7 +514,7 @@ sources:
       - "https://zoek.officielebekendmakingen.nl/kst-32545-173.html"
       - "https://zoek.officielebekendmakingen.nl/kst-32545-172.html"
       - "https://zoek.officielebekendmakingen.nl/kst-32545-171.html"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-01:
     seen_refs:
       - "03.02.27 GDV Jahresmedienkonferenz 2027"
@@ -531,7 +531,7 @@ sources:
       - "Wirtschaftslage & Prognose"
       - "Alle Medien, Zahlen & Fakten anzeigen"
       - "Alle Medieninformationen anzeigen"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-02:
     seen_refs:
       - "Abonneer je op onze nieuwsbrieven"
@@ -573,7 +573,7 @@ sources:
       - "Insurance Academy Ontdek alles"
       - "Opleidingen & Trainingen"
       - "Zoek op thema, opleidingen en meer..."
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-03:
     seen_refs:
       - ".object-position-712d9b58-3c2e-489d-9c55-aa0c4326f231 { object-position: 50% 50%; }"
@@ -595,7 +595,7 @@ sources:
       - "Afspraken, gedragscodes en samenwerkingen"
       - ".object-position-55ba3b62-319d-4163-98e8-757dc0ef87d9 { object-position: 50% 50%; }"
       - "Privacy statement & cookies"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-04:
     seen_refs:
       - "Redress & enforcement"
@@ -616,7 +616,7 @@ sources:
       - "https://bsky.app/profile/beuc.eu"
       - "https://www.youtube.com/user/BEUCandTRACEvideo"
       - "Subscribe to our main RSS Feed"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-05:
     seen_refs:
       - "https://www.finextra.com/newsarticle/48925/uk-cyberattacks-hit-record-high-in-2026--ft?utm_medium=rssfinextra&utm_source=finextrafeed"
@@ -670,7 +670,7 @@ sources:
       - "https://www.finextra.com/blogposting/33825/as-the-k-shaped-economy-reaches-main-street-context-will-be-the-only-honest-advice?utm_medium=rssfinextra&utm_source=finextrafeed"
       - "https://www.finextra.com/blogposting/33824/from-worker-to-consumer-the-silent-shift-that-redefined-prosperity?utm_medium=rssfinextra&utm_source=finextrafeed"
       - "https://www.finextra.com/blogposting/33823/stablecoins-can-move-in-minutes-getting-the-money-into-your-bank-account-takes-a-day?utm_medium=rssfinextra&utm_source=finextrafeed"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
   T2-06:
     seen_refs:
       - "https://www.eunews.it/?p=474762"
@@ -683,4 +683,4 @@ sources:
       - "https://www.eunews.it/?p=474745"
       - "https://www.eunews.it/?p=474746"
       - "https://www.eunews.it/?p=474714"
-    last_seen_at: 2026-12-31T16:54:23Z
+    last_seen_at: 2027-01-01T10:38:59Z
